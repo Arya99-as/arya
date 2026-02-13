@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 60px 40px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-text {
+            font-size: 42px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b9d 0%, #f06292 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: bounce 1.5s ease-in-out infinite;
+            text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.1);
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .emoji {
+            font-size: 60px;
+            animation: rotate 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes rotate {
+            0%, 100% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(10deg) scale(1.1);
+            }
+        }
+
+        .character {
+            font-size: 100px;
+            margin: 30px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hearts {
+            font-size: 40px;
+            animation: heartbeat 0.6s ease-in-out infinite;
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        .question {
+            font-size: 28px;
+            color: #333;
+            margin: 30px 0 40px 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+            height: 80px;
+        }
+
+        .yes-btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+            position: relative;
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.5);
+        }
+
+        .yes-btn:active {
+            transform: scale(0.98);
+        }
+
+        .no-btn {
+            padding: 15px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #f44336 0%, #da190b 100%);
+            color: white;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.3);
+            position: absolute;
+            white-space: nowrap;
+        }
+
+        .no-btn:hover {
+            box-shadow: 0 8px 20px rgba(244, 67, 54, 0.5);
+        }
+
+        .success-message {
+            display: none;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotateZ(-10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateZ(0deg);
+            }
+        }
+
+        .success-text {
+            font-size: 48px;
+            color: #4CAF50;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: wiggle 0.6s ease-in-out;
+        }
+
+        @keyframes wiggle {
+            0%, 100% {
+                transform: rotateZ(0deg);
+            }
+            25% {
+                transform: rotateZ(3deg);
+            }
+            75% {
+                transform: rotateZ(-3deg);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+        }
+
+        .celebration-emoji {
+            font-size: 60px;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotateZ(720deg);
+                opacity: 0;
+            }
+        }
+
+        .counter {
+            font-size: 14px;
+            color: #999;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 25px;
+                margin: 20px;
+            }
+
+            .question-text {
+                font-size: 32px;
+            }
+
+            .character {
+                font-size: 80px;
+            }
+
+            .question {
+                font-size: 22px;
+            }
+
+            .yes-btn {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            .no-btn {
+                padding: 12px 25px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="proposal-content">
+            <div class="question-text">
+                Do you think he'll say yes
+                <span class="emoji">😲</span>
+                ???
+            </div>
+
+            <div style="margin: 40px 0;">
+                <span class="hearts">💗</span>
+                <div class="character">🧸</div>
+                <span class="hearts">💗</span>
+            </div>
+
+            <div class="question">Will you be my Valentine?</div>
+
+            <div class="button-container">
+                <button class="yes-btn" id="yesBtn">Yes</button>
+                <button class="no-btn" id="noBtn">Are you sure?</button>
+            </div>
+
+            <div class="counter">
+                <span id="counter">You've tried to say no: 0 times 😂</span>
+            </div>
+        </div>
+
+        <div id="success-content" class="success-message">
+            <div class="success-text">YES! 🎉</div>
+            <div class="character">🧸💕</div>
+            <div style="font-size: 24px; color: #333; margin: 20px 0;">
+                You made me the happiest!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        let yesSize = 15;
+        let isSuccessful = false;
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const counter = document.getElementById('counter');
+        const proposalContent = document.getElementById('proposal-content');
+        const successContent = document.getElementById('success-content');
+
+        // Funny no button responses
+        const noResponses = [
+            'Are you sure?',
+            'Really? 🥺',
+            'Think about it...',
+            'Reconsider? 😢',
+            'Please? 💔',
+            'One more time?',
+            'Come on! 😭',
+            'Last chance! 😩',
+            'You sure about that?',
+            'Seriously? 🤔'
+        ];
+
+        yesBtn.addEventListener('click', function() {
+            successfulProposal();
+        });
+
+        noBtn.addEventListener('mouseover', function() {
+            if (isSuccessful) return;
+            
+            // Move button to random position
+            const randomX = Math.random() * (window.innerWidth - 200) - 100;
+            const randomY = Math.random() * (window.innerHeight - 200) - 100;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Increase yes button size
+            noCount++;
+            yesSize += 10;
+            yesBtn.style.padding = (15 + noCount * 5) + 'px ' + (40 + noCount * 8) + 'px';
+            yesBtn.style.fontSize = (18 + noCount * 3) + 'px';
+            
+            // Change no button text
+            noBtn.textContent = noResponses[Math.min(noCount - 1, noResponses.length - 1)];
+            
+            // Update counter
+            counter.textContent = `You've tried to say no: ${noCount} times ${noCount > 3 ? '😂' : '😅'}`;
+            
+            // Add scale animation to yes button
+            yesBtn.style.animation = 'none';
+            setTimeout(() => {
+                yesBtn.style.animation = 'bounce 0.5s ease-out';
+            }, 10);
+        });
+
+        // Touch support for mobile
+        noBtn.addEventListener('touchstart', function(e) {
+            if (isSuccessful) return;
+            
+            const randomX = Math.random() * (window.innerWidth - 200) - 100;
+            const randomY = Math.random() * (window.innerHeight - 200) - 100;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            noCount++;
+            yesSize += 10;
+            yesBtn.style.padding = (15 + noCount * 5) + 'px ' + (40 + noCount * 8) + 'px';
+            yesBtn.style.fontSize = (18 + noCount * 3) + 'px';
+            
+            noBtn.textContent = noResponses[Math.min(noCount - 1, noResponses.length - 1)];
+            
+            counter.textContent = `You've tried to say no: ${noCount} times ${noCount > 3 ? '😂' : '😅'}`;
+        });
+
+        function successfulProposal() {
+            isSuccessful = true;
+            proposalContent.style.display = 'none';
+            successContent.style.display = 'block';
+            
+            // Create confetti
+            createConfetti();
+            
+            // Play celebration animation
+            celebrateWithEmojis();
+        }
+
+        function createConfetti() {
+            const confettiPieces = ['🎉', '💕', '🎊', '💗', '✨', '🌹', '💑'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'celebration-emoji';
+                    confetti.textContent = confettiPieces[Math.floor(Math.random() * confettiPieces.length)];
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-50px';
+                    confetti.style.fontSize = (40 + Math.random() * 30) + 'px';
+                    confetti.style.animation = `fall ${2 + Math.random() * 2}s linear forwards`;
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+
+        function celebrateWithEmojis() {
+            const celebrations = ['🎉', '💕', '🎊', '💗', '✨', '🌹'];
+            let currentEmoji = 0;
+            
+            const celebrationInterval = setInterval(() => {
+                if (currentEmoji < celebrations.length) {
+                    const emoji = document.createElement('div');
+                    emoji.textContent = celebrations[currentEmoji];
+                    emoji.style.position = 'fixed';
+                    emoji.style.fontSize = '100px';
+                    emoji.style.pointerEvents = 'none';
+                    emoji.style.animation = 'fall 3s ease-in forwards';
+                    emoji.style.left = Math.random() * 100 + 'vw';
+                    emoji.style.top = '0';
+                    document.body.appendChild(emoji);
+                    
+                    currentEmoji++;
+                } else {
+                    clearInterval(celebrationInterval);
+                }
+            }, 200);
+        }
+    </script>
+</body>
+</html>
